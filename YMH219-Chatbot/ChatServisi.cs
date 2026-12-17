@@ -20,6 +20,8 @@ namespace YMH219_Chatbot
         private readonly List<ChatMesaji> gecmis = new List<ChatMesaji>();
 
         public string Model { get; set; } = "openai/gpt-oss-120b";
+        // Seçilen rolün talimatı. Her istekte başa eklenir ama geçmişe kaydedilmez.
+        public string SistemTalimati { get; set; } = "";
         public IReadOnlyList<ChatMesaji> Gecmis => gecmis;
 
         public ChatServisi(string apiAnahtari)
@@ -49,14 +51,25 @@ namespace YMH219_Chatbot
         }
 
         public void Temizle() => gecmis.Clear();
+        // Kaydedilmiş geçmişi servise geri yükler
+        public void Yukle(IEnumerable<ChatMesaji> mesajlar)
+        {
+            gecmis.Clear();
+            gecmis.AddRange(mesajlar);
+        }
 
         private async Task<string> IstekGonderAsync()
         {
-            // Gövde: { "model": "...", "messages": [ {role, content}, ... ] }
+            // Sistem talimatı varsa en başa eklenir (geçmişe yazılmaz)
+            var mesajlar = new List<ChatMesaji>();
+            if (!string.IsNullOrWhiteSpace(SistemTalimati))
+                mesajlar.Add(new ChatMesaji("system", SistemTalimati));
+            mesajlar.AddRange(gecmis.TakeLast(MaksimumGecmis));
+
             var govde = new
             {
                 model = Model,
-                messages = gecmis.TakeLast(MaksimumGecmis)
+                messages = mesajlar
             };
             string json = JsonSerializer.Serialize(govde);
 
