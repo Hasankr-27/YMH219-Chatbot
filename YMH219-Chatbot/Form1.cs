@@ -33,12 +33,12 @@ namespace YMH219_Chatbot
 
             // ----- Üst çubuk -----
             var lblModel = new Label { Text = "Model:", AutoSize = true, Location = new Point(20, 18) };
-            cmbModel = new ComboBox { Location = new Point(80, 15), Width = 240, DropDownStyle = ComboBoxStyle.DropDownList };
+            cmbModel = new ComboBox { Location = new Point(80, 15), Width = 220, DropDownStyle = ComboBoxStyle.DropDownList };
             cmbModel.Items.AddRange(new object[] { "openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.1-8b-instant" });
             cmbModel.SelectedIndex = 0;
 
-            var lblRol = new Label { Text = "Rol:", AutoSize = true, Location = new Point(330, 18) };
-            cmbRol = new ComboBox { Location = new Point(370, 15), Width = 165, DropDownStyle = ComboBoxStyle.DropDownList };
+            var lblRol = new Label { Text = "Rol:", AutoSize = true, Location = new Point(310, 18) };
+            cmbRol = new ComboBox { Location = new Point(345, 15), Width = 185, DropDownStyle = ComboBoxStyle.DropDownList };
             foreach (var r in roller)
                 cmbRol.Items.Add(r.Ad);
             cmbRol.SelectedIndex = 0;
